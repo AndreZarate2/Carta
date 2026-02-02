@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramo de Rosas Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* General styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Great Vibes', cursive;
+            color: #333;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffebee, #ffc1cc, #ffafbd);
+            overflow: auto;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Petals container */
+        #petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal-fall {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 20px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(720deg);
+            }
+        }
+
+        /* Particles container */
+        #particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -10px;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-120vh);
+            }
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+            margin: 20px;
+        }
+
+        .message {
+            font-size: 2em;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bouquet */
+        #bouquet {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .rose {
+            position: relative;
+            width: 60px;
+            height: 200px;
+            margin: 10px;
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite, fadeIn 1s;
+            transition: filter 0.3s;
+        }
+
+        .rose:hover {
+            filter: brightness(1.2);
+        }
+
+        .rose.highlighted {
+            filter: brightness(1.5);
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 150px;
+            background: #228b22;
+            border-radius: 3px;
+        }
+
+        .flower {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+        }
+
+        .petal {
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 20px;
+            height: 40px;
+            background: #ff69b4;
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(3deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Button */
+        #read-letter {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5em;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        #read-letter:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Modal for letter */
+        #letter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .letter-content {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 80%;
+            max-height: 80%;
+            overflow-y: auto;
+            animation: unfold 0.8s ease-out;
+            font-size: 1.5em;
+            white-space: pre-wrap;
+        }
+
+        @keyframes unfold {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Music toggle */
+        #music-toggle {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 5;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Heart effect */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            color: red;
+            pointer-events: none;
+            animation: heartAnim 2s ease-out forwards;
+        }
+
+        @keyframes heartAnim {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+        }
+
+        /* Random phrases */
+        .random-phrase {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 2em;
+            z-index: 2;
+            animation: fadeInOut 6s ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Rose message */
+        .rose-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            z-index: 10;
+            animation: fadeInOut 3s;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Final message */
+        #final-message {
+            font-size: 1.8em;
+            margin: 40px 20px 20px 20px;
+            animation: fadeIn 2s;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .message {
+                font-size: 1.5em;
+            }
+            .letter-content {
+                font-size: 1.2em;
+                padding: 20px;
+            }
+            .rose {
+                width: 50px;
+                height: 150px;
+            }
+            .main-container {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="petals-container"></div>
+    <div id="particles-container"></div>
+    <div class="main-container">
+        <h1 class="message">Aunque la distancia nos separe, siempre encontrarás flores mías llegando a tu corazón.</h1>
+        <div id="bouquet"></div>
+        <button id="read-letter">Leer mi carta</button>
+    </div>
+    <div id="final-message">Te extraño todos los días, pero te quiero aún más.</div>
+    <div id="letter-modal" class="modal">
+        <div class="letter-content">
+            <p id="letter-text"></p>
+        </div>
+    </div>
+    <audio id="bg-music" loop>
+        <!-- Edita el src con tu archivo de música -->
+        <source src="1.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle">Reproducir Música</button>
+
+    <script>
+        // Variables fáciles de editar
+        const roseMessages = [
+            "Eres mi todo",
+            "Te extraño cada segundo",
+            "Mi amor por ti es eterno",
+            "Eres mi luz",
+            "Siempre en mi corazón"
+        ];
+        const randomPhrases = [
+            "Te quiero",
+            "Mi vida",
+            "Para siempre",
+            "Te extraño",
+            "Mi sol"
+        ];
+        const letterText = "Nicole,\nHay algo que quiero decirte desde el fondo de mi corazón, algo que a veces me cuesta poner en palabras.\nPerdón…\nPerdón si a veces me comporto de maneras raras, si hay días en los que ni yo mismo me entiendo, si me pongo distante o confundido. A veces mi cabeza es un caos, pero mi corazón siempre tiene algo muy claro: te quiere a ti.\nY es que la verdad… me haces mucha falta.\nMás de lo que imaginas.\nMe haces falta en los días largos, en las noches silenciosas, en esos momentos donde solo quisiera girar la cabeza y verte ahí, sonriéndome como siempre.\nPorque solo contigo siento esa paz tan difícil de encontrar.\nSolo contigo puedo estar tranquilo.\nSolo contigo puedo ser yo sin máscaras, sin miedo, sin explicaciones.\nContigo todo se siente seguro, ligero, como hogar.\nA veces desearía poder romper la distancia, correr hacia ti y abrazarte fuerte, de esos abrazos que curan todo. Llevarte un ramo de rosas, mirarte a los ojos y decirte cuánto te quiero, sin pantallas, sin kilómetros, solo nosotros.\nPero mientras eso pasa, quiero que sepas algo:\nAunque no esté físicamente a tu lado, mi corazón siempre está contigo.\nEres mi calma en medio del ruido.\nMi pensamiento favorito del día.\nMi lugar seguro.\nMi persona.\nGracias por tu paciencia, por entenderme incluso cuando ni yo me entiendo, por quedarte y por quererme como soy.\nTe extraño muchísimo, Nicole…\npero te quiero todavía más.\nY si pudiera elegir mil veces, mil veces te elegiría a ti.\nSiempre tuyo ❤️";
+
+        // Falling petals
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal-fall');
+            petal.style.left = `${Math.random() * 100}%`;
+            petal.style.animationDuration = `${Math.random() * 3 + 5}s`;
+            petal.style.animationDelay = `${Math.random() * 5}s`;
+            document.getElementById('petals-container').appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 300);
+
+        // Floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            document.getElementById('particles-container').appendChild(particle);
+            setTimeout(() => particle.remove(), 20000);
+        }
+        setInterval(createParticle, 1000);
+
+        // Assemble bouquet
+        const bouquet = document.getElementById('bouquet');
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                const rose = document.createElement('div');
+                rose.classList.add('rose');
+                rose.style.animationDelay = `${i * 0.5}s`;
+                rose.innerHTML = `
+                    <div class="stem"></div>
+                    <div class="flower">
+                        <div class="petal" style="transform: rotate(0deg);"></div>
+                        <div class="petal" style="transform: rotate(45deg);"></div>
+                        <div class="petal" style="transform: rotate(90deg);"></div>
+                        <div class="petal" style="transform: rotate(135deg);"></div>
+                        <div class="petal" style="transform: rotate(180deg);"></div>
+                        <div class="petal" style="transform: rotate(225deg);"></div>
+                        <div class="petal" style="transform: rotate(270deg);"></div>
+                        <div class="petal" style="transform: rotate(315deg);"></div>
+                    </div>
+                `;
+                rose.addEventListener('click', () => {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.classList.add('rose-message');
+                    msgDiv.textContent = roseMessages[i % roseMessages.length];
+                    document.body.appendChild(msgDiv);
+                    setTimeout(() => msgDiv.remove(), 3000);
+                    rose.classList.add('highlighted');
+                    setTimeout(() => rose.classList.remove('highlighted'), 1000);
+                });
+                bouquet.appendChild(rose);
+            }, i * 500);
+        }
+
+        // Letter modal
+        const modal = document.getElementById('letter-modal');
+        const letterBtn = document.getElementById('read-letter');
+        const letterP = document.getElementById('letter-text');
+        let typingIndex = 0;
+
+        function typeLetter() {
+            if (typingIndex < letterText.length) {
+                const char = letterText.charAt(typingIndex);
+                if (char === '\n') {
+                    letterP.innerHTML += '<br>';
+                } else {
+                    letterP.innerHTML += char;
+                }
+                typingIndex++;
+                setTimeout(typeLetter, 30);
+            }
+        }
+
+        letterBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            letterP.innerHTML = '';
+            typingIndex = 0;
+            typeLetter();
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Music
+        const audio = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        musicToggle.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                musicToggle.textContent = 'Pausar Música';
+            } else {
+                audio.pause();
+                musicToggle.textContent = 'Reproducir Música';
+            }
+        });
+
+        // Hearts on click
+        document.addEventListener('click', (e) => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '❤️';
+            heart.style.left = `${e.pageX}px`;
+            heart.style.top = `${e.pageY}px`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        });
+
+        // Random phrases
+        setInterval(() => {
+            const phraseDiv = document.createElement('div');
+            phraseDiv.classList.add('random-phrase');
+            phraseDiv.textContent = randomPhrases[Math.floor(Math.random() * randomPhrases.length)];
+            phraseDiv.style.left = `${Math.random() * 80 + 10}%`;
+            phraseDiv.style.top = `${Math.random() * 80 + 10}%`;
+            document.body.appendChild(phraseDiv);
+            setTimeout(() => phraseDiv.remove(), 6000);
+        }, 8000);
+    </script>
+</body>
+</html>
